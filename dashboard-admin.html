@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Portal Organisasi</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <div>
+            <h2>Portal Organisasi</h2>
+            <p>Dashboard Administrator</p>
+        </div>
+        <button class="logout-button" id="logoutButton">Logout</button>
+    </header>
+
+    <main class="dashboard-container">
+        <section class="welcome-section">
+            <h1>Dashboard Admin</h1>
+            <p>Selamat datang, <strong id="userName">Admin</strong>.</p>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <p>Total Anggota</p>
+                <h2 id="totalAnggota">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Anggota Aktif</p>
+                <h2 id="anggotaAktif">0</h2>
+            </div>
+            <div class="stat-card">
+                <p>Anggota Nonaktif</p>
+                <h2 id="anggotaNonaktif">0</h2>
+            </div>
+        </section>
+
+        <section class="content-card">
+            <h2>Manajemen Anggota</h2>
+
+            <form id="anggotaForm" class="anggota-form">
+                <input type="hidden" id="anggotaId">
+
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input id="nama" type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="emailAnggota">Email</label>
+                    <input id="emailAnggota" type="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="nomorHp">Nomor HP</label>
+                    <input id="nomorHp" type="text">
+                </div>
+
+                <div class="form-group">
+                    <label for="jabatan">Jabatan</label>
+                    <input id="jabatan" type="text" value="Anggota">
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status">
+                        <option value="aktif">Aktif</option>
+                        <option value="nonaktif">Nonaktif</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="saveButton">
+                        Simpan Anggota
+                    </button>
+                    <button type="button" class="cancel-button" id="cancelButton">
+                        Batal
+                    </button>
+                </div>
+            </form>
+
+            <p id="adminMessage" class="notice-message" role="status"></p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama</th>
+                            <th>Email</th>
+                            <th>Nomor HP</th>
+                            <th>Jabatan</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="anggotaTable">
+                        <tr>
+                            <td colspan="7">Memuat data anggota...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

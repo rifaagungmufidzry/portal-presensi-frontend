@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Anggota - Portal Organisasi</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="dashboard-header">
+        <div>
+            <h2>Portal Organisasi</h2>
+            <p>Dashboard Anggota</p>
+        </div>
+        <button class="logout-button" id="logoutButton">Logout</button>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="welcome-section">
+            <h1>Selamat Datang!</h1>
+            <p>Halo, <strong id="userName">Anggota</strong>.</p>
+            <p>Berikut informasi akun organisasi kamu.</p>
+        </section>
+
+        <section class="content-card">
+            <h2>Informasi Akun</h2>
+
+            <div class="profile-list">
+                <div>
+                    <span>Nama Lengkap</span>
+                    <strong id="profileName">-</strong>
+                </div>
+
+                <div>
+                    <span>Email</span>
+                    <strong id="profileEmail">-</strong>
+                </div>
+
+                <div>
+                    <span>Role</span>
+                    <strong id="profileRole">-</strong>
+                </div>
+
+                <div>
+                    <span>Status Akun</span>
+                    <strong id="profileStatus">-</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-card">
+            <h2>Informasi Organisasi</h2>
+            <p>
+                Melalui portal ini, anggota dapat mengakses informasi
+                presensi dan kegiatan organisasi.
+            </p>
+
+            <p class="coming-soon">
+                Fitur presensi dan jadwal kegiatan akan tersedia
+                pada pengembangan berikutnya.
+            </p>
+        </section>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/anggota.js"></script>
+</body>
+</html>
