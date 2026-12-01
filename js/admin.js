@@ -1,6 +1,9 @@
+
 const anggotaTable = document.getElementById("anggotaTable");
 const anggotaForm = document.getElementById("anggotaForm");
 const adminMessage = document.getElementById("adminMessage");
+const passwordGroup = document.getElementById("passwordGroup");
+const passwordInput = document.getElementById("passwordAnggota");
 
 let anggotaData = [];
 
@@ -146,6 +149,10 @@ function resetForm() {
     document.getElementById("anggotaId").value = "";
     document.getElementById("jabatan").value = "Anggota";
     document.getElementById("saveButton").textContent = "Simpan Anggota";
+
+    passwordGroup.style.display = "";
+    passwordInput.required = true;
+    passwordInput.value = "";
 }
 
 function editAnggota(anggota) {
@@ -155,6 +162,10 @@ function editAnggota(anggota) {
     document.getElementById("nomorHp").value = anggota.nomor_hp || "";
     document.getElementById("jabatan").value = anggota.jabatan || "Anggota";
     document.getElementById("status").value = anggota.status || "aktif";
+
+    passwordInput.value = "";
+    passwordInput.required = false;
+    passwordGroup.style.display = "none";
 
     document.getElementById("saveButton").textContent =
         "Perbarui Anggota";
@@ -178,6 +189,10 @@ anggotaForm.addEventListener("submit", async function(event) {
         status: document.getElementById("status").value
     };
 
+    if (!id) {
+        payload.password = passwordInput.value;
+    }
+
     try {
         const result = await apiRequest(
             id ? `/api/anggota/${id}` : "/api/anggota",
@@ -198,7 +213,7 @@ anggotaForm.addEventListener("submit", async function(event) {
         showMessage(
             id
                 ? "Data anggota berhasil diperbarui."
-                : "Anggota berhasil ditambahkan."
+                : "Anggota dan akun login berhasil dibuat."
         );
 
         resetForm();
@@ -210,7 +225,7 @@ anggotaForm.addEventListener("submit", async function(event) {
 });
 
 async function deleteAnggota(id) {
-    if (!confirm("Yakin ingin menghapus anggota ini?")) {
+    if (!confirm("Yakin ingin menghapus anggota beserta akun loginnya?")) {
         return;
     }
 
@@ -227,7 +242,8 @@ async function deleteAnggota(id) {
             return;
         }
 
-        showMessage("Data anggota berhasil dihapus.");
+        showMessage("Anggota dan akun login terkait berhasil dihapus.");
+        resetForm();
         await loadAnggota();
 
     } catch (error) {

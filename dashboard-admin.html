@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -45,22 +46,35 @@
 
                 <div class="form-group">
                     <label for="nama">Nama Lengkap</label>
-                    <input id="nama" type="text" required>
+                    <input id="nama" type="text" maxlength="100" required>
                 </div>
 
                 <div class="form-group">
                     <label for="emailAnggota">Email</label>
-                    <input id="emailAnggota" type="email">
+                    <input id="emailAnggota" type="email" maxlength="100" required>
+                </div>
+
+                <div class="form-group" id="passwordGroup">
+                    <label for="passwordAnggota">Password Akun</label>
+                    <input
+                        id="passwordAnggota"
+                        type="password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        placeholder="Minimal 8 karakter"
+                        required
+                    >
+                    <small>Password digunakan anggota untuk login.</small>
                 </div>
 
                 <div class="form-group">
                     <label for="nomorHp">Nomor HP</label>
-                    <input id="nomorHp" type="text">
+                    <input id="nomorHp" type="text" maxlength="20">
                 </div>
 
                 <div class="form-group">
                     <label for="jabatan">Jabatan</label>
-                    <input id="jabatan" type="text" value="Anggota">
+                    <input id="jabatan" type="text" maxlength="50" value="Anggota">
                 </div>
 
                 <div class="form-group">
