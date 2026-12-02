@@ -266,6 +266,9 @@ presensiTable.addEventListener("click", async function(event) {
         );
 
         await loadDataPresensiSesi(sesiTerpilih.id);
+        // Memperbarui tabel rekap setelah presensi berubah
+        await loadRekapPresensi();
+
 
     } catch (error) {
         console.error("Gagal menyimpan presensi:", error);
