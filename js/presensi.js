@@ -72,7 +72,8 @@ async function loadDataPresensiSesi(sesiId) {
 
     try {
         const result = await apiRequest(
-            `/api/sesi-presensi/${sesiId}/presensi`
+            `/api/sesi-presensi/${sesiId}/presensi`,
+             { cache: "no-store" }
         );
 
         if (!result.ok) {
