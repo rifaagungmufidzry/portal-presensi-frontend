@@ -118,9 +118,294 @@
                 </table>
             </div>
         </section>
+        
+        
+<section class="content-card">
+    <h2>Manajemen Kegiatan</h2>
+    <p>Kelola kegiatan organisasi melalui halaman ini.</p>
+
+    <div id="kegiatanMessage"></div>
+
+    <form id="kegiatanForm">
+        <input type="hidden" id="kegiatanId">
+
+        <div class="form-group">
+            <label for="namaKegiatan">Nama Kegiatan</label>
+            <input type="text" id="namaKegiatan" required>
+        </div>
+
+        <div class="form-group">
+            <label for="deskripsiKegiatan">Deskripsi</label>
+            <textarea id="deskripsiKegiatan"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="tanggalMulai">Tanggal Mulai</label>
+            <input type="date" id="tanggalMulai" required>
+        </div>
+
+        <div class="form-group">
+            <label for="tanggalSelesai">Tanggal Selesai</label>
+            <input type="date" id="tanggalSelesai" required>
+        </div>
+
+        <div class="form-group">
+            <label for="waktuMulai">Waktu Mulai</label>
+            <input type="time" id="waktuMulai">
+        </div>
+
+        <div class="form-group">
+            <label for="waktuSelesai">Waktu Selesai</label>
+            <input type="time" id="waktuSelesai">
+        </div>
+
+        <div class="form-group">
+            <label for="lokasiKegiatan">Lokasi</label>
+            <input type="text" id="lokasiKegiatan">
+        </div>
+
+        <div class="form-group">
+            <label for="statusKegiatan">Status</label>
+            <select id="statusKegiatan" required>
+                <option value="direncanakan">Direncanakan</option>
+                <option value="berlangsung">Berlangsung</option>
+                <option value="selesai">Selesai</option>
+                <option value="dibatalkan">Dibatalkan</option>
+            </select>
+        </div>
+
+        <button type="submit" id="kegiatanSaveButton">
+            Simpan Kegiatan
+        </button>
+
+        <button type="button" id="kegiatanCancelButton">
+            Batal
+        </button>
+    </form>
+</section>
+
+<section class="content-card">
+    <h2>Daftar Kegiatan</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama Kegiatan</th>
+                    <th>Tanggal</th>
+                    <th>Waktu</th>
+                    <th>Lokasi</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="kegiatanTable">
+                <tr>
+                    <td colspan="6">Memuat kegiatan...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+    
+<!-- MANAJEMEN SESI PRESENSI -->
+<section class="content-card">
+    <h2>Manajemen Sesi Presensi</h2>
+    <p>Buat dan kelola sesi presensi organisasi.</p>
+
+    <div id="sesiMessage"></div>
+
+    <form id="sesiForm">
+        <input type="hidden" id="sesiId">
+
+        <div class="form-group">
+            <label for="jenisSesi">Jenis Sesi</label>
+            <select id="jenisSesi" required>
+                <option value="rutin">Presensi Rutin</option>
+                <option value="kegiatan">Presensi Kegiatan</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="kegiatanGroup" hidden>
+            <label for="pilihKegiatan">Pilih Kegiatan</label>
+            <select id="pilihKegiatan">
+                <option value="">Pilih kegiatan</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="namaSesi">Nama Sesi</label>
+            <input type="text" id="namaSesi" required
+                placeholder="Contoh: Presensi Rutin Mingguan">
+        </div>
+
+        <div class="form-group">
+            <label for="tanggalSesi">Tanggal</label>
+            <input type="date" id="tanggalSesi" required>
+        </div>
+
+        <div class="form-group">
+            <label for="waktuMulaiSesi">Waktu Mulai</label>
+            <input type="time" id="waktuMulaiSesi">
+        </div>
+
+        <div class="form-group">
+            <label for="waktuSelesaiSesi">Waktu Selesai</label>
+            <input type="time" id="waktuSelesaiSesi">
+        </div>
+
+        <button type="submit" id="sesiSaveButton">
+            Buat Sesi
+        </button>
+
+        <button type="button" id="sesiCancelButton">
+            Batal
+        </button>
+    </form>
+</section>
+
+<section class="content-card">
+    <h2>Daftar Sesi Presensi</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama Sesi</th>
+                    <th>Jenis</th>
+                    <th>Kegiatan</th>
+                    <th>Tanggal</th>
+                    <th>Waktu</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody id="sesiTable">
+                <tr>
+                    <td colspan="7">Memuat sesi presensi...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+    
+<!-- PENCATATAN PRESENSI ANGGOTA -->
+<section class="content-card">
+    <h2>Pencatatan Presensi Anggota</h2>
+    <p>Pilih sesi untuk melihat dan mencatat kehadiran anggota.</p>
+
+    <div id="presensiMessage"></div>
+
+    <div class="form-group">
+        <label for="pilihSesiPresensi">Pilih Sesi Presensi</label>
+        <select id="pilihSesiPresensi">
+            <option value="">Pilih sesi presensi</option>
+        </select>
+    </div>
+
+    <p id="statusSesiTerpilih"></p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama Anggota</th>
+                    <th>Status Kehadiran</th>
+                    <th>Keterangan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="presensiTable">
+                <tr>
+                    <td colspan="4">Pilih sesi presensi terlebih dahulu.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+    
+<!-- REKAP PRESENSI -->
+<section class="content-card">
+    <h2>Rekap Presensi</h2>
+    <p>Ringkasan seluruh catatan kehadiran anggota.</p>
+
+    <div id="rekapMessage"></div>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <h3>Total Catatan</h3>
+            <p id="rekapTotal">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Hadir</h3>
+            <p id="rekapHadir">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Izin</h3>
+            <p id="rekapIzin">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Sakit</h3>
+            <p id="rekapSakit">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Alpa</h3>
+            <p id="rekapAlpa">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Persentase Hadir</h3>
+            <p id="rekapPersentase">0%</p>
+        </div>
+    </div>
+</section>
+
+<section class="content-card">
+    <h2>Rekap Berdasarkan Sesi</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nama Sesi</th>
+                    <th>Tanggal</th>
+                    <th>Total Catatan</th>
+                    <th>Hadir</th>
+                    <th>Izin</th>
+                    <th>Sakit</th>
+                    <th>Alpa</th>
+                    <th>Persentase Hadir</th>
+                </tr>
+            </thead>
+
+            <tbody id="rekapTable">
+                <tr>
+                    <td colspan="8">Memuat rekap...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
     </main>
 
     <script src="js/config.js"></script>
     <script src="js/admin.js"></script>
+    <script src="js/kegiatan.js"></script>
+    <script src="js/sesi-presensi.js"></script>
+    <script src="js/presensi.js"></script>
+    <script src="js/rekap.js"></script>
 </body>
 </html>

@@ -44,25 +44,38 @@
                 </div>
 
                 <div>
-                    <span>Status Akun</span>
+                    <span>Tipe Akun</span>
                     <strong id="profileStatus">-</strong>
                 </div>
             </div>
         </section>
 
         <section class="content-card">
-            <h2>Informasi Organisasi</h2>
-            <p>
-                Melalui portal ini, anggota dapat mengakses informasi
-                presensi dan kegiatan organisasi.
-            </p>
+    <h2>Riwayat Presensi</h2>
+    <p>Berikut daftar riwayat kehadiran kamu.</p>
 
-            <p class="coming-soon">
-                Fitur presensi dan jadwal kegiatan akan tersedia
-                pada pengembangan berikutnya.
-            </p>
-        </section>
+    <div id="attendanceMessage"></div>
 
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Nama Sesi</th>
+                    <th>Kegiatan</th>
+                    <th>Waktu</th>
+                    <th>Status</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceTable">
+                <tr>
+                    <td colspan="6">Memuat riwayat presensi...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
     </main>
 
     <script src="js/config.js"></script>
