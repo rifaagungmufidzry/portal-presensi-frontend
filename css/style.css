@@ -330,3 +330,348 @@ th {
         font-size: 17px;
     }
 }
+
+
+/* ========================================
+   MODERN DASHBOARD - PORTAL ORGANISASI
+======================================== */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --navy: #172554;
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --danger: #dc2626;
+}
+
+/* Tampilan umum */
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Header dashboard */
+
+.dashboard-header {
+    background: linear-gradient(120deg, #172554, #1d4ed8);
+    padding: 20px 5%;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.12);
+}
+
+.dashboard-header h2 {
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.logout-button {
+    border-radius: 8px;
+    padding: 11px 18px;
+}
+
+.logout-button:hover {
+    background: #dbeafe;
+    transform: translateY(-1px);
+}
+
+/* Container dan judul */
+
+.dashboard-container {
+    max-width: 1350px;
+    margin: 32px auto;
+}
+
+.welcome-section h1 {
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.welcome-section p {
+    color: var(--muted);
+}
+
+/* Kartu */
+
+.stat-card,
+.content-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.stat-card {
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.content-card h2 {
+    font-size: 19px;
+    font-weight: 700;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Form dan input */
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.anggota-form input,
+.anggota-form select,
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    max-width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 11px 13px;
+    background: #ffffff;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-group label {
+    color: #334155;
+    font-weight: 600;
+}
+
+/* Semua tombol dashboard */
+
+.form-actions button,
+.edit-button,
+.delete-button,
+.simpan-presensi {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.form-actions button,
+.simpan-presensi {
+    background: var(--primary);
+}
+
+.form-actions button:hover:not(:disabled),
+.simpan-presensi:hover:not(:disabled) {
+    background: var(--primary-dark);
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.2);
+}
+
+.form-actions .cancel-button {
+    background: #64748b;
+}
+
+.form-actions .cancel-button:hover {
+    background: #475569;
+}
+
+.edit-button {
+    background: #2563eb;
+}
+
+.edit-button:hover {
+    background: #1d4ed8;
+}
+
+.delete-button {
+    background: #dc2626;
+}
+
+.delete-button:hover {
+    background: #b91c1c;
+}
+
+/* Tabel */
+
+.table-wrapper {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+th {
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+th,
+td {
+    padding: 14px 15px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+td {
+    color: #334155;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Dropdown status presensi */
+
+.status-kehadiran {
+    min-width: 105px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+/* Input keterangan presensi */
+
+.keterangan-presensi {
+    min-width: 150px;
+    width: 100%;
+}
+
+/* Pesan sistem */
+
+.notice-message,
+#presensiMessage,
+#rekapMessage {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Profil anggota */
+
+.profile-list div {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-list span {
+    color: var(--muted);
+}
+
+/* Login */
+
+.login-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.09);
+}
+
+.login-header h1 {
+    color: var(--navy);
+}
+
+#loginButton {
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+#loginButton:hover:not(:disabled) {
+    background: var(--primary-dark);
+}
+
+/* Responsif untuk HP */
+
+@media (max-width: 700px) {
+    .dashboard-container {
+        margin: 20px auto;
+        padding: 0 14px;
+    }
+
+    .dashboard-header {
+        padding: 16px;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-header h2 {
+        font-size: 17px;
+    }
+
+    .welcome-section h1 {
+        font-size: 22px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .content-card,
+    .stat-card {
+        padding: 17px;
+    }
+
+    .anggota-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+}
