@@ -115,17 +115,20 @@ async function loadSesiPresensi() {
 
                     <td>
                         <button type="button"
+                            class="edit-button"
                             onclick="editSesi(${Number(item.id)})"
                             ${statusDibuka ? "disabled" : ""}>
                             Edit
                         </button>
 
                         <button type="button"
+                            class="status-button ${statusDibuka ? "close-session-button" : "open-session-button"}"
                             onclick="ubahStatusSesi(${Number(item.id)}, '${statusDibuka ? "ditutup" : "dibuka"}')">
                             ${statusDibuka ? "Tutup" : "Buka"}
                         </button>
 
                         <button type="button"
+                            class="delete-button"
                             onclick="deleteSesi(${Number(item.id)})">
                             Hapus
                         </button>

@@ -76,11 +76,13 @@ async function loadKegiatan() {
                 <td>${escapeKegiatanHTML(item.status)}</td>
                 <td>
                     <button type="button"
+                        class="edit-button"
                         onclick="editKegiatan(${Number(item.id)})">
                         Edit
                     </button>
 
                     <button type="button"
+                        class="delete-button"
                         onclick="deleteKegiatan(${Number(item.id)})">
                         Hapus
                     </button>

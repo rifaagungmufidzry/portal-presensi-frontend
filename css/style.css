@@ -489,6 +489,7 @@ textarea:focus {
 .form-actions button,
 .edit-button,
 .delete-button,
+.status-button,
 .simpan-presensi {
     border: none;
     border-radius: 8px;
@@ -533,6 +534,27 @@ textarea:focus {
     background: #b91c1c;
 }
 
+/* Tombol buka dan tutup sesi */
+
+.status-button {
+    margin-right: 5px;
+}
+
+.status-button.open-session-button {
+    background: #16a34a;
+}
+
+.status-button.open-session-button:hover {
+    background: #15803d;
+}
+
+.status-button.close-session-button {
+    background: #d97706;
+}
+
+.status-button.close-session-button:hover {
+    background: #b45309;
+}
 /* Tabel */
 
 .table-wrapper {
