@@ -21,61 +21,113 @@
         <section class="welcome-section">
             <h1>Selamat Datang!</h1>
             <p>Halo, <strong id="userName">Anggota</strong>.</p>
-            <p>Berikut informasi akun organisasi kamu.</p>
+            <p>Berikut informasi dan aktivitas organisasi kamu.</p>
         </section>
 
         <section class="content-card">
-            <h2>Informasi Akun</h2>
+            <h2>Informasi Profil Anggota</h2>
 
             <div class="profile-list">
                 <div>
                     <span>Nama Lengkap</span>
                     <strong id="profileName">-</strong>
                 </div>
-
                 <div>
                     <span>Email</span>
                     <strong id="profileEmail">-</strong>
                 </div>
-
                 <div>
-                    <span>Role</span>
+                    <span>Jabatan Organisasi</span>
+                    <strong id="profilePosition">-</strong>
+                </div>
+                <div>
+                    <span>Role Akun</span>
                     <strong id="profileRole">-</strong>
                 </div>
-
                 <div>
-                    <span>Tipe Akun</span>
-                    <strong id="profileStatus">-</strong>
+                    <span>Status Anggota</span>
+                    <strong id="profileMemberStatus">-</strong>
                 </div>
             </div>
         </section>
 
         <section class="content-card">
-    <h2>Riwayat Presensi</h2>
-    <p>Berikut daftar riwayat kehadiran kamu.</p>
+            <h2>Ringkasan Presensi</h2>
+            <p>Rekap kehadiran berdasarkan riwayat presensi kamu.</p>
 
-    <div id="attendanceMessage"></div>
+            <div class="attendance-summary">
+                <div class="summary-item">
+                    <strong id="countHadir">0</strong>
+                    <span>Hadir</span>
+                </div>
+                <div class="summary-item">
+                    <strong id="countIzin">0</strong>
+                    <span>Izin</span>
+                </div>
+                <div class="summary-item">
+                    <strong id="countSakit">0</strong>
+                    <span>Sakit</span>
+                </div>
+                <div class="summary-item">
+                    <strong id="countAlpa">0</strong>
+                    <span>Alpa</span>
+                </div>
+            </div>
 
-    <div class="table-container">
-        <table>
-            <thead>
-                <tr>
-                    <th>Tanggal</th>
-                    <th>Nama Sesi</th>
-                    <th>Kegiatan</th>
-                    <th>Waktu</th>
-                    <th>Status</th>
-                    <th>Keterangan</th>
-                </tr>
-            </thead>
-            <tbody id="attendanceTable">
-                <tr>
-                    <td colspan="6">Memuat riwayat presensi...</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
+            <div class="attendance-percentage">
+                <div>
+                    <span>Persentase Kehadiran</span>
+                    <strong id="attendancePercentage">0%</strong>
+                </div>
+                <div class="percentage-track">
+                    <div id="attendanceProgress" class="percentage-fill"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-card">
+            <h2>Kegiatan Organisasi</h2>
+            <p>Informasi kegiatan organisasi.</p>
+            <div id="activitiesList" class="member-list">
+                <p class="empty-state">Memuat kegiatan...</p>
+            </div>
+        </section>
+
+        <section class="content-card">
+            <h2>Jadwal Sesi Presensi</h2>
+            <p>Daftar sesi presensi yang dibuat oleh admin.</p>
+            <div id="sessionsList" class="member-list">
+                <p class="empty-state">Memuat sesi presensi...</p>
+            </div>
+        </section>
+
+        <section class="content-card">
+            <h2>Riwayat Presensi</h2>
+            <p>Berikut daftar riwayat kehadiran kamu.</p>
+
+            <div id="attendanceMessage"></div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Nama Sesi</th>
+                            <th>Kegiatan</th>
+                            <th>Waktu</th>
+                            <th>Status</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTable">
+                        <tr>
+                            <td colspan="6">Memuat riwayat presensi...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
     </main>
 
     <script src="js/config.js"></script>

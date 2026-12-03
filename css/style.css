@@ -697,3 +697,158 @@ tbody tr:hover {
         overflow-x: auto;
     }
 }
+
+/* =====================================
+   DASHBOARD ANGGOTA
+===================================== */
+
+.attendance-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.summary-item strong {
+    color: #1d4ed8;
+    font-size: 28px;
+}
+
+.summary-item span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.attendance-percentage {
+    margin-top: 24px;
+}
+
+.attendance-percentage > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    color: #334155;
+}
+
+.percentage-track {
+    width: 100%;
+    height: 10px;
+    overflow: hidden;
+    background: #e2e8f0;
+    border-radius: 20px;
+}
+
+.percentage-fill {
+    width: 0;
+    height: 100%;
+    background: #16a34a;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.member-list {
+    display: grid;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.member-info-card {
+    padding: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.member-info-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.member-info-heading h3 {
+    margin: 0;
+    color: #1e3a8a;
+    font-size: 16px;
+}
+
+.member-info-card p {
+    margin: 8px 0;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.member-info-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-top: 12px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.member-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-success {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.status-warning {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.status-danger {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.status-neutral {
+    color: #334155;
+    background: #e2e8f0;
+}
+
+.empty-state {
+    padding: 18px;
+    color: #64748b;
+    text-align: center;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+}
+
+@media (max-width: 700px) {
+    .attendance-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .member-info-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .member-info-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
