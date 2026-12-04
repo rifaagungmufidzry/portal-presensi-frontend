@@ -3,134 +3,291 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f1f46">
     <title>Dashboard Anggota - Portal Organisasi</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <header class="dashboard-header">
-        <div>
-            <h2>Portal Organisasi</h2>
-            <p>Dashboard Anggota</p>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-logo" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    </svg>
+
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+        <div class="sidebar-brand">
+            <span class="brand-mark"><svg class="icon"><use href="#i-logo"/></svg></span>
+            <div>
+                <strong>Portal Organisasi</strong>
+                <small>Area anggota</small>
+            </div>
         </div>
-        <button class="logout-button" id="logoutButton">Logout</button>
-    </header>
 
-    <main class="dashboard-container">
+        <nav class="sidebar-nav">
+            <a href="#sec-profil" class="nav-link active" aria-current="true"><svg class="icon"><use href="#i-user"/></svg> Profil</a>
+            <a href="#sec-presensi" class="nav-link"><svg class="icon"><use href="#i-chart"/></svg> Ringkasan Presensi</a>
+            <a href="#sec-kegiatan" class="nav-link"><svg class="icon"><use href="#i-calendar"/></svg> Kegiatan</a>
+            <a href="#sec-sesi" class="nav-link"><svg class="icon"><use href="#i-clock"/></svg> Jadwal Sesi</a>
+            <a href="#sec-riwayat" class="nav-link"><svg class="icon"><use href="#i-list"/></svg> Riwayat Presensi</a>
+        </nav>
 
-        <section class="welcome-section">
-            <h1>Selamat Datang!</h1>
-            <p>Halo, <strong id="userName">Anggota</strong>.</p>
-            <p>Berikut informasi dan aktivitas organisasi kamu.</p>
-        </section>
+        <p class="sidebar-foot">Presensi &amp; Kegiatan Organisasi</p>
+    </aside>
 
-        <section class="content-card">
-            <h2>Informasi Profil Anggota</h2>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-            <div class="profile-list">
-                <div>
-                    <span>Nama Lengkap</span>
-                    <strong id="profileName">-</strong>
-                </div>
-                <div>
-                    <span>Email</span>
-                    <strong id="profileEmail">-</strong>
-                </div>
-                <div>
-                    <span>Jabatan Organisasi</span>
-                    <strong id="profilePosition">-</strong>
-                </div>
-                <div>
-                    <span>Role Akun</span>
-                    <strong id="profileRole">-</strong>
-                </div>
-                <div>
-                    <span>Status Anggota</span>
-                    <strong id="profileMemberStatus">-</strong>
-                </div>
-            </div>
-        </section>
+    <div class="app-main">
 
-        <section class="content-card">
-            <h2>Ringkasan Presensi</h2>
-            <p>Rekap kehadiran berdasarkan riwayat presensi kamu.</p>
+        <header class="topbar">
+            <button type="button" class="menu-toggle" id="menuToggle"
+                aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">
+                <svg class="icon"><use href="#i-menu"/></svg>
+            </button>
 
-            <div class="attendance-summary">
-                <div class="summary-item">
-                    <strong id="countHadir">0</strong>
-                    <span>Hadir</span>
-                </div>
-                <div class="summary-item">
-                    <strong id="countIzin">0</strong>
-                    <span>Izin</span>
-                </div>
-                <div class="summary-item">
-                    <strong id="countSakit">0</strong>
-                    <span>Sakit</span>
-                </div>
-                <div class="summary-item">
-                    <strong id="countAlpa">0</strong>
-                    <span>Alpa</span>
-                </div>
+            <div class="topbar-title">
+                <h2>Portal Organisasi</h2>
+                <p>Dashboard Anggota</p>
             </div>
 
-            <div class="attendance-percentage">
-                <div>
-                    <span>Persentase Kehadiran</span>
-                    <strong id="attendancePercentage">0%</strong>
+            <div class="topbar-actions">
+                <div class="profile-chip">
+                    <span class="avatar" id="userAvatar">A</span>
+                    <div>
+                        <strong id="topbarName">Anggota</strong>
+                        <small>Anggota</small>
+                    </div>
                 </div>
-                <div class="percentage-track">
-                    <div id="attendanceProgress" class="percentage-fill"></div>
+
+                <button class="logout-button" id="logoutButton">
+                    <svg class="icon"><use href="#i-logout"/></svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="content">
+
+            <section class="welcome-section">
+                <h1>Selamat Datang!</h1>
+                <p>Halo, <strong id="userName">Anggota</strong>.</p>
+                <p>Berikut informasi dan aktivitas organisasi kamu.</p>
+            </section>
+
+            <section class="content-card" id="sec-profil">
+                <div class="card-head">
+                    <h2>Informasi Profil Anggota</h2>
                 </div>
+
+                <div class="profile-list">
+                    <div>
+                        <span>Nama Lengkap</span>
+                        <strong id="profileName">-</strong>
+                    </div>
+                    <div>
+                        <span>Email</span>
+                        <strong id="profileEmail">-</strong>
+                    </div>
+                    <div>
+                        <span>Jabatan Organisasi</span>
+                        <strong id="profilePosition">-</strong>
+                    </div>
+                    <div>
+                        <span>Role Akun</span>
+                        <strong id="profileRole">-</strong>
+                    </div>
+                    <div>
+                        <span>Status Anggota</span>
+                        <strong id="profileMemberStatus">-</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-card" id="sec-presensi">
+                <div class="card-head">
+                    <h2>Ringkasan Presensi</h2>
+                    <p>Rekap kehadiran berdasarkan riwayat presensi kamu.</p>
+                </div>
+
+                <div class="attendance-summary">
+                    <div class="summary-item hadir">
+                        <strong id="countHadir">0</strong>
+                        <span>Hadir</span>
+                    </div>
+                    <div class="summary-item izin">
+                        <strong id="countIzin">0</strong>
+                        <span>Izin</span>
+                    </div>
+                    <div class="summary-item sakit">
+                        <strong id="countSakit">0</strong>
+                        <span>Sakit</span>
+                    </div>
+                    <div class="summary-item alpa">
+                        <strong id="countAlpa">0</strong>
+                        <span>Alpa</span>
+                    </div>
+                </div>
+
+                <div class="attendance-percentage">
+                    <div>
+                        <span>Persentase Kehadiran</span>
+                        <strong id="attendancePercentage">0%</strong>
+                    </div>
+                    <div class="percentage-track">
+                        <div id="attendanceProgress" class="percentage-fill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="grid-2">
+                <section class="content-card" id="sec-kegiatan">
+                    <div class="card-head">
+                        <h2>Kegiatan Organisasi</h2>
+                        <p>Informasi kegiatan organisasi.</p>
+                    </div>
+                    <div id="activitiesList" class="member-list">
+                        <p class="empty-state">Memuat kegiatan...</p>
+                    </div>
+                </section>
+
+                <section class="content-card" id="sec-sesi">
+                    <div class="card-head">
+                        <h2>Jadwal Sesi Presensi</h2>
+                        <p>Daftar sesi presensi yang dibuat oleh admin.</p>
+                    </div>
+                    <div id="sessionsList" class="member-list">
+                        <p class="empty-state">Memuat sesi presensi...</p>
+                    </div>
+                </section>
             </div>
-        </section>
 
-        <section class="content-card">
-            <h2>Kegiatan Organisasi</h2>
-            <p>Informasi kegiatan organisasi.</p>
-            <div id="activitiesList" class="member-list">
-                <p class="empty-state">Memuat kegiatan...</p>
-            </div>
-        </section>
+            <section class="content-card" id="sec-riwayat">
+                <div class="card-head">
+                    <h2>Riwayat Presensi</h2>
+                    <p>Berikut daftar riwayat kehadiran kamu.</p>
+                </div>
 
-        <section class="content-card">
-            <h2>Jadwal Sesi Presensi</h2>
-            <p>Daftar sesi presensi yang dibuat oleh admin.</p>
-            <div id="sessionsList" class="member-list">
-                <p class="empty-state">Memuat sesi presensi...</p>
-            </div>
-        </section>
+                <div id="attendanceMessage" class="msg"></div>
 
-        <section class="content-card">
-            <h2>Riwayat Presensi</h2>
-            <p>Berikut daftar riwayat kehadiran kamu.</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Nama Sesi</th>
+                                <th>Kegiatan</th>
+                                <th>Waktu</th>
+                                <th>Status</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTable">
+                            <tr>
+                                <td colspan="6">Memuat riwayat presensi...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
-            <div id="attendanceMessage"></div>
+            <section class="content-card">
+                <div class="card-head">
+                    <h2>Usulan Pengembangan</h2>
+                    <p>Fitur berikut belum aktif karena endpoint backend-nya belum tersedia.</p>
+                </div>
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Tanggal</th>
-                            <th>Nama Sesi</th>
-                            <th>Kegiatan</th>
-                            <th>Waktu</th>
-                            <th>Status</th>
-                            <th>Keterangan</th>
-                        </tr>
-                    </thead>
-                    <tbody id="attendanceTable">
-                        <tr>
-                            <td colspan="6">Memuat riwayat presensi...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
+                <div class="proposal">
+                    <div>
+                        <strong><svg class="icon"><use href="#i-lock"/></svg> Ganti password</strong>
+                        <p>Memerlukan endpoint baru di backend Flask, misalnya untuk mengubah password akun yang sedang login.</p>
+                    </div>
+                    <button type="button" class="btn btn-ghost" disabled>Belum tersedia</button>
+                </div>
+            </section>
 
-    </main>
+        </main>
+    </div>
 
     <script src="js/config.js"></script>
     <script src="js/anggota.js"></script>
+
+    <!-- Navigasi sidebar dan sinkronisasi nama di header (tidak memakai endpoint baru) -->
+    <script>
+    (function () {
+        var sidebar = document.getElementById("sidebar");
+        var toggle = document.getElementById("menuToggle");
+        var backdrop = document.getElementById("sidebarBackdrop");
+        var links = Array.prototype.slice.call(document.querySelectorAll(".nav-link"));
+
+        function setMenu(open) {
+            sidebar.classList.toggle("open", open);
+            backdrop.classList.toggle("show", open);
+            toggle.setAttribute("aria-expanded", String(open));
+        }
+
+        toggle.addEventListener("click", function () {
+            setMenu(!sidebar.classList.contains("open"));
+        });
+        backdrop.addEventListener("click", function () { setMenu(false); });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") setMenu(false);
+        });
+        links.forEach(function (link) {
+            link.addEventListener("click", function () { setMenu(false); });
+        });
+
+        // Menu aktif mengikuti bagian yang sedang dilihat
+        if ("IntersectionObserver" in window) {
+            var byId = {};
+            links.forEach(function (link) {
+                byId[link.getAttribute("href").slice(1)] = link;
+            });
+
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    links.forEach(function (l) {
+                        l.classList.remove("active");
+                        l.removeAttribute("aria-current");
+                    });
+                    var active = byId[entry.target.id];
+                    if (active) {
+                        active.classList.add("active");
+                        active.setAttribute("aria-current", "true");
+                    }
+                });
+            }, { rootMargin: "-20% 0px -70% 0px" });
+
+            Object.keys(byId).forEach(function (id) {
+                var section = document.getElementById(id);
+                if (section) observer.observe(section);
+            });
+        }
+
+        // Menyalin nama yang diisi anggota.js ke header
+        var nameEl = document.getElementById("userName");
+        var topbarName = document.getElementById("topbarName");
+        var avatar = document.getElementById("userAvatar");
+
+        function syncName() {
+            var name = (nameEl.textContent || "").trim() || "Anggota";
+            topbarName.textContent = name;
+            avatar.textContent = name.charAt(0).toUpperCase();
+        }
+
+        syncName();
+        new MutationObserver(syncName).observe(nameEl, {
+            childList: true,
+            characterData: true,
+            subtree: true
+        });
+    })();
+    </script>
 </body>
 </html>

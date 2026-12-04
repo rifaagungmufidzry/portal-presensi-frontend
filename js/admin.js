@@ -1,11 +1,54 @@
-
 const anggotaTable = document.getElementById("anggotaTable");
 const anggotaForm = document.getElementById("anggotaForm");
 const adminMessage = document.getElementById("adminMessage");
 const passwordGroup = document.getElementById("passwordGroup");
 const passwordInput = document.getElementById("passwordAnggota");
 
+const anggotaSearch = document.getElementById("searchAnggota");
+const anggotaFilter = document.getElementById("filterStatus");
+const anggotaCount = document.getElementById("anggotaCount");
+
 let anggotaData = [];
+
+
+// ---------- Helper tampilan ----------
+
+function escapeAdminHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+const BADGE_CLASS = {
+    aktif: "status-success",
+    berlangsung: "status-success",
+    dibuka: "status-success",
+    hadir: "status-success",
+    direncanakan: "status-info",
+    izin: "status-warning",
+    sakit: "status-warning",
+    nonaktif: "status-danger",
+    dibatalkan: "status-danger",
+    alpa: "status-danger",
+    selesai: "status-neutral",
+    ditutup: "status-neutral"
+};
+
+// Dipakai juga oleh kegiatan.js dan sesi-presensi.js (opsional)
+function statusBadgeHTML(value) {
+    const key = String(value ?? "").trim().toLowerCase();
+
+    if (!key) return "-";
+
+    const label = key.charAt(0).toUpperCase() + key.slice(1);
+    const cssClass = BADGE_CLASS[key] || "status-neutral";
+
+    return `<span class="member-status ${cssClass}">${escapeAdminHTML(label)}</span>`;
+}
 
 function showMessage(message, isError = false) {
     adminMessage.textContent = message;
@@ -28,6 +71,9 @@ function getAnggotaList(result) {
     return [];
 }
 
+
+// ---------- Session admin ----------
+
 async function checkAdminSession() {
     try {
         const result = await apiRequest("/api/me");
@@ -44,8 +90,15 @@ async function checkAdminSession() {
             return false;
         }
 
-        document.getElementById("userName").textContent =
-            user.nama_lengkap || "Admin";
+        const name = user.nama_lengkap || "Admin";
+
+        document.getElementById("userName").textContent = name;
+
+        const topbarName = document.getElementById("topbarName");
+        if (topbarName) topbarName.textContent = name;
+
+        const avatar = document.getElementById("userAvatar");
+        if (avatar) avatar.textContent = name.trim().charAt(0).toUpperCase() || "A";
 
         return true;
 
@@ -54,6 +107,9 @@ async function checkAdminSession() {
         return false;
     }
 }
+
+
+// ---------- Statistik dan tabel anggota ----------
 
 function updateStatistics() {
     document.getElementById("totalAnggota").textContent =
@@ -66,18 +122,41 @@ function updateStatistics() {
         anggotaData.filter(item => item.status === "nonaktif").length;
 }
 
+function getFilteredAnggota() {
+    const keyword = anggotaSearch.value.trim().toLowerCase();
+    const status = anggotaFilter.value;
+
+    return anggotaData.filter(item => {
+        if (status && item.status !== status) return false;
+        if (!keyword) return true;
+
+        return [item.nama_lengkap, item.email, item.nomor_hp, item.jabatan]
+            .some(value => String(value ?? "").toLowerCase().includes(keyword));
+    });
+}
+
 function renderAnggota() {
     anggotaTable.innerHTML = "";
+    updateStatistics();
+
+    const filtered = getFilteredAnggota();
+
+    anggotaCount.textContent =
+        `${filtered.length} dari ${anggotaData.length} anggota`;
 
     if (anggotaData.length === 0) {
         anggotaTable.innerHTML =
-            '<tr><td colspan="7">Belum ada data anggota.</td></tr>';
-
-        updateStatistics();
+            '<tr><td colspan="7">Belum ada data anggota. Tambahkan anggota pertama lewat formulir di atas.</td></tr>';
         return;
     }
 
-    anggotaData.forEach((anggota, index) => {
+    if (filtered.length === 0) {
+        anggotaTable.innerHTML =
+            '<tr><td colspan="7">Tidak ada anggota yang cocok dengan pencarian atau filter.</td></tr>';
+        return;
+    }
+
+    filtered.forEach((anggota, index) => {
         const row = document.createElement("tr");
 
         const values = [
@@ -85,8 +164,7 @@ function renderAnggota() {
             anggota.nama_lengkap || "-",
             anggota.email || "-",
             anggota.nomor_hp || "-",
-            anggota.jabatan || "-",
-            anggota.status || "-"
+            anggota.jabatan || "-"
         ];
 
         values.forEach(value => {
@@ -95,9 +173,14 @@ function renderAnggota() {
             row.appendChild(cell);
         });
 
+        const statusCell = document.createElement("td");
+        statusCell.innerHTML = statusBadgeHTML(anggota.status);
+        row.appendChild(statusCell);
+
         const actionCell = document.createElement("td");
 
         const editButton = document.createElement("button");
+        editButton.type = "button";
         editButton.textContent = "Edit";
         editButton.className = "edit-button";
         editButton.addEventListener("click", () => {
@@ -105,6 +188,7 @@ function renderAnggota() {
         });
 
         const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
         deleteButton.textContent = "Hapus";
         deleteButton.className = "delete-button";
         deleteButton.addEventListener("click", () => {
@@ -116,8 +200,6 @@ function renderAnggota() {
 
         anggotaTable.appendChild(row);
     });
-
-    updateStatistics();
 }
 
 async function loadAnggota() {
@@ -128,6 +210,9 @@ async function loadAnggota() {
         const result = await apiRequest("/api/anggota");
 
         if (!result.ok) {
+            anggotaTable.innerHTML =
+                '<tr><td colspan="7">Data anggota gagal dimuat.</td></tr>';
+
             showMessage(
                 result.data.message || "Gagal mengambil data anggota.",
                 true
@@ -139,9 +224,15 @@ async function loadAnggota() {
         renderAnggota();
 
     } catch (error) {
+        anggotaTable.innerHTML =
+            '<tr><td colspan="7">Tidak dapat terhubung ke server.</td></tr>';
+
         showMessage("Gagal menghubungi server.", true);
     }
 }
+
+
+// ---------- Form anggota ----------
 
 function resetForm() {
     anggotaForm.reset();
@@ -170,10 +261,12 @@ function editAnggota(anggota) {
     document.getElementById("saveButton").textContent =
         "Perbarui Anggota";
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+    anggotaForm.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
     });
+
+    document.getElementById("nama").focus({ preventScroll: true });
 }
 
 anggotaForm.addEventListener("submit", async function(event) {
@@ -225,7 +318,10 @@ anggotaForm.addEventListener("submit", async function(event) {
 });
 
 async function deleteAnggota(id) {
-    if (!confirm("Yakin ingin menghapus anggota beserta akun loginnya?")) {
+    const target = anggotaData.find(item => item.id === id);
+    const nama = target?.nama_lengkap ? ` "${target.nama_lengkap}"` : "";
+
+    if (!confirm(`Yakin ingin menghapus anggota${nama} beserta akun loginnya?`)) {
         return;
     }
 
@@ -256,6 +352,9 @@ document.getElementById("cancelButton").addEventListener(
     resetForm
 );
 
+anggotaSearch.addEventListener("input", renderAnggota);
+anggotaFilter.addEventListener("change", renderAnggota);
+
 document.getElementById("logoutButton").addEventListener(
     "click",
     async () => {
@@ -263,6 +362,71 @@ document.getElementById("logoutButton").addEventListener(
         window.location.href = "login.html";
     }
 );
+
+
+// ---------- Navigasi sidebar ----------
+
+function initNavigation() {
+    const sidebar = document.getElementById("sidebar");
+    const toggle = document.getElementById("menuToggle");
+    const backdrop = document.getElementById("sidebarBackdrop");
+    const links = Array.from(document.querySelectorAll(".nav-link"));
+
+    if (!sidebar || !toggle || !backdrop) return;
+
+    function setMenu(open) {
+        sidebar.classList.toggle("open", open);
+        backdrop.classList.toggle("show", open);
+        toggle.setAttribute("aria-expanded", String(open));
+    }
+
+    toggle.addEventListener("click", () => {
+        setMenu(!sidebar.classList.contains("open"));
+    });
+
+    backdrop.addEventListener("click", () => setMenu(false));
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") setMenu(false);
+    });
+
+    links.forEach(link => {
+        link.addEventListener("click", () => setMenu(false));
+    });
+
+    // Menandai menu aktif sesuai bagian yang sedang dilihat
+    if (!("IntersectionObserver" in window)) return;
+
+    const linkById = new Map(
+        links.map(link => [link.getAttribute("href").slice(1), link])
+    );
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            links.forEach(link => {
+                link.classList.remove("active");
+                link.removeAttribute("aria-current");
+            });
+
+            const active = linkById.get(entry.target.id);
+
+            if (active) {
+                active.classList.add("active");
+                active.setAttribute("aria-current", "true");
+            }
+        });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+
+    linkById.forEach((_, id) => {
+        const section = document.getElementById(id);
+        if (section) observer.observe(section);
+    });
+}
+
+
+// ---------- Inisialisasi ----------
 
 async function initializeDashboard() {
     const authorized = await checkAdminSession();
@@ -272,4 +436,5 @@ async function initializeDashboard() {
     }
 }
 
+initNavigation();
 initializeDashboard();

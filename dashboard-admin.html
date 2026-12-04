@@ -1,409 +1,525 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f1f46">
     <title>Dashboard Admin - Portal Organisasi</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <header class="dashboard-header">
-        <div>
-            <h2>Portal Organisasi</h2>
-            <p>Dashboard Administrator</p>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-logo" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></symbol>
+        <symbol id="i-user-x" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M18 8l5 5M23 8l-5 5"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="i-check-square" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></symbol>
+    </svg>
+
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+        <div class="sidebar-brand">
+            <span class="brand-mark"><svg class="icon"><use href="#i-logo"/></svg></span>
+            <div>
+                <strong>Portal Organisasi</strong>
+                <small>Panel administrator</small>
+            </div>
         </div>
-        <button class="logout-button" id="logoutButton">Logout</button>
-    </header>
 
-    <main class="dashboard-container">
-        <section class="welcome-section">
-            <h1>Dashboard Admin</h1>
-            <p>Selamat datang, <strong id="userName">Admin</strong>.</p>
-        </section>
+        <nav class="sidebar-nav">
+            <a href="#sec-ringkasan" class="nav-link active" aria-current="true"><svg class="icon"><use href="#i-home"/></svg> Ringkasan</a>
+            <a href="#sec-anggota" class="nav-link"><svg class="icon"><use href="#i-users"/></svg> Anggota</a>
+            <a href="#sec-kegiatan" class="nav-link"><svg class="icon"><use href="#i-calendar"/></svg> Kegiatan</a>
+            <a href="#sec-sesi" class="nav-link"><svg class="icon"><use href="#i-clock"/></svg> Sesi Presensi</a>
+            <a href="#sec-presensi" class="nav-link"><svg class="icon"><use href="#i-check-square"/></svg> Pencatatan Presensi</a>
+            <a href="#sec-rekap" class="nav-link"><svg class="icon"><use href="#i-chart"/></svg> Rekap Presensi</a>
+        </nav>
 
-        <section class="stats-grid">
-            <div class="stat-card">
-                <p>Total Anggota</p>
-                <h2 id="totalAnggota">0</h2>
+        <p class="sidebar-foot">Presensi &amp; Kegiatan Organisasi</p>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="app-main">
+
+        <header class="topbar">
+            <button type="button" class="menu-toggle" id="menuToggle"
+                aria-label="Buka menu" aria-controls="sidebar" aria-expanded="false">
+                <svg class="icon"><use href="#i-menu"/></svg>
+            </button>
+
+            <div class="topbar-title">
+                <h2>Portal Organisasi</h2>
+                <p>Dashboard Administrator</p>
             </div>
-            <div class="stat-card">
-                <p>Anggota Aktif</p>
-                <h2 id="anggotaAktif">0</h2>
+
+            <div class="topbar-actions">
+                <div class="profile-chip">
+                    <span class="avatar" id="userAvatar">A</span>
+                    <div>
+                        <strong id="topbarName">Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+                <button class="logout-button" id="logoutButton">
+                    <svg class="icon"><use href="#i-logout"/></svg>
+                    <span>Logout</span>
+                </button>
             </div>
-            <div class="stat-card">
-                <p>Anggota Nonaktif</p>
-                <h2 id="anggotaNonaktif">0</h2>
+        </header>
+
+        <main class="content">
+
+            <!-- RINGKASAN -->
+            <div id="sec-ringkasan">
+                <section class="page-head">
+                    <h1>Dashboard Admin</h1>
+                    <p>Selamat datang, <strong id="userName">Admin</strong>.</p>
+                </section>
+
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-icon"><svg class="icon"><use href="#i-users"/></svg></span>
+                        <div>
+                            <p>Total Anggota</p>
+                            <h2 id="totalAnggota">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon ok"><svg class="icon"><use href="#i-user-check"/></svg></span>
+                        <div>
+                            <p>Anggota Aktif</p>
+                            <h2 id="anggotaAktif">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon bad"><svg class="icon"><use href="#i-user-x"/></svg></span>
+                        <div>
+                            <p>Anggota Nonaktif</p>
+                            <h2 id="anggotaNonaktif">0</h2>
+                        </div>
+                    </div>
+                </section>
             </div>
-        </section>
 
-        <section class="content-card">
-            <h2>Manajemen Anggota</h2>
+            <!-- MANAJEMEN ANGGOTA -->
+            <section class="content-card" id="sec-anggota">
+                <div class="card-head">
+                    <h2>Manajemen Anggota</h2>
+                    <p>Tambah anggota baru beserta akun login, atau perbarui data yang sudah ada.</p>
+                </div>
 
-            <form id="anggotaForm" class="anggota-form">
-                <input type="hidden" id="anggotaId">
+                <form id="anggotaForm" class="anggota-form form-grid">
+                    <input type="hidden" id="anggotaId">
 
-                <div class="form-group">
-                    <label for="nama">Nama Lengkap</label>
-                    <input id="nama" type="text" maxlength="100" required>
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input id="nama" type="text" maxlength="100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailAnggota">Email</label>
+                        <input id="emailAnggota" type="email" maxlength="100" required>
+                    </div>
+
+                    <div class="form-group" id="passwordGroup">
+                        <label for="passwordAnggota">Password Akun</label>
+                        <input
+                            id="passwordAnggota"
+                            type="password"
+                            minlength="8"
+                            autocomplete="new-password"
+                            placeholder="Minimal 8 karakter"
+                            required
+                        >
+                        <small>Password digunakan anggota untuk login.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nomorHp">Nomor HP</label>
+                        <input id="nomorHp" type="text" maxlength="20">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jabatan">Jabatan</label>
+                        <input id="jabatan" type="text" maxlength="50" value="Anggota">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option value="aktif">Aktif</option>
+                            <option value="nonaktif">Nonaktif</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="saveButton" class="btn btn-primary">
+                            Simpan Anggota
+                        </button>
+                        <button type="button" class="btn btn-ghost cancel-button" id="cancelButton">
+                            Batal
+                        </button>
+                    </div>
+                </form>
+
+                <p id="adminMessage" class="notice-message" role="status"></p>
+
+                <h3 class="subhead">Daftar Anggota</h3>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <svg class="icon"><use href="#i-search"/></svg>
+                        <input type="search" id="searchAnggota"
+                            placeholder="Cari nama, email, HP, atau jabatan"
+                            aria-label="Cari anggota">
+                    </div>
+
+                    <div class="toolbar-right">
+                        <select id="filterStatus" aria-label="Filter status anggota">
+                            <option value="">Semua status</option>
+                            <option value="aktif">Aktif</option>
+                            <option value="nonaktif">Nonaktif</option>
+                        </select>
+                        <span id="anggotaCount" aria-live="polite"></span>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Nama</th>
+                                <th>Email</th>
+                                <th>Nomor HP</th>
+                                <th>Jabatan</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="anggotaTable">
+                            <tr>
+                                <td colspan="7">Memuat data anggota...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+
+            <!-- KEGIATAN -->
+            <div id="sec-kegiatan">
+                <section class="content-card">
+                    <div class="card-head">
+                        <h2>Manajemen Kegiatan</h2>
+                        <p>Kelola kegiatan organisasi melalui halaman ini.</p>
+                    </div>
+
+                    <form id="kegiatanForm" class="form-grid">
+                        <input type="hidden" id="kegiatanId">
+
+                        <div class="form-group span-2">
+                            <label for="namaKegiatan">Nama Kegiatan</label>
+                            <input type="text" id="namaKegiatan" required>
+                        </div>
+
+                        <div class="form-group span-2">
+                            <label for="deskripsiKegiatan">Deskripsi</label>
+                            <textarea id="deskripsiKegiatan"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tanggalMulai">Tanggal Mulai</label>
+                            <input type="date" id="tanggalMulai" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tanggalSelesai">Tanggal Selesai</label>
+                            <input type="date" id="tanggalSelesai" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="waktuMulai">Waktu Mulai</label>
+                            <input type="time" id="waktuMulai">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="waktuSelesai">Waktu Selesai</label>
+                            <input type="time" id="waktuSelesai">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lokasiKegiatan">Lokasi</label>
+                            <input type="text" id="lokasiKegiatan">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="statusKegiatan">Status</label>
+                            <select id="statusKegiatan" required>
+                                <option value="direncanakan">Direncanakan</option>
+                                <option value="berlangsung">Berlangsung</option>
+                                <option value="selesai">Selesai</option>
+                                <option value="dibatalkan">Dibatalkan</option>
+                            </select>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="kegiatanSaveButton" class="btn btn-primary">
+                                Simpan Kegiatan
+                            </button>
+
+                            <button type="button" class="btn btn-ghost cancel-button" id="kegiatanCancelButton">
+                                Batal
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="kegiatanMessage" class="msg"></div>
+                </section>
+
+                <section class="content-card">
+                    <div class="card-head">
+                        <h2>Daftar Kegiatan</h2>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama Kegiatan</th>
+                                    <th>Tanggal</th>
+                                    <th>Waktu</th>
+                                    <th>Lokasi</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="kegiatanTable">
+                                <tr>
+                                    <td colspan="6">Memuat kegiatan...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+
+            <!-- SESI PRESENSI -->
+            <div id="sec-sesi">
+                <section class="content-card">
+                    <div class="card-head">
+                        <h2>Manajemen Sesi Presensi</h2>
+                        <p>Buat dan kelola sesi presensi organisasi.</p>
+                    </div>
+
+                    <form id="sesiForm" class="form-grid">
+                        <input type="hidden" id="sesiId">
+
+                        <div class="form-group">
+                            <label for="jenisSesi">Jenis Sesi</label>
+                            <select id="jenisSesi" required>
+                                <option value="rutin">Presensi Rutin</option>
+                                <option value="kegiatan">Presensi Kegiatan</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="kegiatanGroup" hidden>
+                            <label for="pilihKegiatan">Pilih Kegiatan</label>
+                            <select id="pilihKegiatan">
+                                <option value="">Pilih kegiatan</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group span-2">
+                            <label for="namaSesi">Nama Sesi</label>
+                            <input type="text" id="namaSesi" required
+                                placeholder="Contoh: Presensi Rutin Mingguan">
+                        </div>
+
+                        <div class="form-group span-2">
+                            <label for="tanggalSesi">Tanggal</label>
+                            <input type="date" id="tanggalSesi" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="waktuMulaiSesi">Waktu Mulai</label>
+                            <input type="time" id="waktuMulaiSesi">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="waktuSelesaiSesi">Waktu Selesai</label>
+                            <input type="time" id="waktuSelesaiSesi">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="sesiSaveButton" class="btn btn-primary">
+                                Buat Sesi
+                            </button>
+
+                            <button type="button" class="btn btn-ghost cancel-button" id="sesiCancelButton">
+                                Batal
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="sesiMessage" class="msg"></div>
+                </section>
+
+                <section class="content-card">
+                    <div class="card-head">
+                        <h2>Daftar Sesi Presensi</h2>
+                        <p>Sesi yang sedang dibuka tidak bisa diedit. Tutup sesi lebih dulu.</p>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama Sesi</th>
+                                    <th>Jenis</th>
+                                    <th>Kegiatan</th>
+                                    <th>Tanggal</th>
+                                    <th>Waktu</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="sesiTable">
+                                <tr>
+                                    <td colspan="7">Memuat sesi presensi...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+
+            <!-- PENCATATAN PRESENSI -->
+            <section class="content-card" id="sec-presensi">
+                <div class="card-head">
+                    <h2>Pencatatan Presensi Anggota</h2>
+                    <p>Pilih sesi untuk melihat dan mencatat kehadiran anggota.</p>
                 </div>
 
                 <div class="form-group">
-                    <label for="emailAnggota">Email</label>
-                    <input id="emailAnggota" type="email" maxlength="100" required>
-                </div>
-
-                <div class="form-group" id="passwordGroup">
-                    <label for="passwordAnggota">Password Akun</label>
-                    <input
-                        id="passwordAnggota"
-                        type="password"
-                        minlength="8"
-                        autocomplete="new-password"
-                        placeholder="Minimal 8 karakter"
-                        required
-                    >
-                    <small>Password digunakan anggota untuk login.</small>
-                </div>
-
-                <div class="form-group">
-                    <label for="nomorHp">Nomor HP</label>
-                    <input id="nomorHp" type="text" maxlength="20">
-                </div>
-
-                <div class="form-group">
-                    <label for="jabatan">Jabatan</label>
-                    <input id="jabatan" type="text" maxlength="50" value="Anggota">
-                </div>
-
-                <div class="form-group">
-                    <label for="status">Status</label>
-                    <select id="status">
-                        <option value="aktif">Aktif</option>
-                        <option value="nonaktif">Nonaktif</option>
+                    <label for="pilihSesiPresensi">Pilih Sesi Presensi</label>
+                    <select id="pilihSesiPresensi">
+                        <option value="">Pilih sesi presensi</option>
                     </select>
                 </div>
 
-                <div class="form-actions">
-                    <button type="submit" id="saveButton">
-                        Simpan Anggota
-                    </button>
-                    <button type="button" class="cancel-button" id="cancelButton">
-                        Batal
-                    </button>
+                <p id="statusSesiTerpilih"></p>
+
+                <div id="presensiMessage" class="msg"></div>
+
+                <div class="table-container" style="margin-top:18px">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama Anggota</th>
+                                <th>Status Kehadiran</th>
+                                <th>Keterangan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="presensiTable">
+                            <tr>
+                                <td colspan="4">Pilih sesi presensi terlebih dahulu.</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-            </form>
+            </section>
 
-            <p id="adminMessage" class="notice-message" role="status"></p>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>No.</th>
-                            <th>Nama</th>
-                            <th>Email</th>
-                            <th>Nomor HP</th>
-                            <th>Jabatan</th>
-                            <th>Status</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody id="anggotaTable">
-                        <tr>
-                            <td colspan="7">Memuat data anggota...</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <!-- REKAP PRESENSI -->
+            <div id="sec-rekap">
+                <section class="content-card">
+                    <div class="card-head">
+                        <h2>Rekap Presensi</h2>
+                        <p>Ringkasan seluruh catatan kehadiran anggota.</p>
+                    </div>
+
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <span>Total Catatan</span>
+                            <strong id="rekapTotal">0</strong>
+                        </div>
+
+                        <div class="stat-card">
+                            <span>Hadir</span>
+                            <strong id="rekapHadir">0</strong>
+                        </div>
+
+                        <div class="stat-card">
+                            <span>Izin</span>
+                            <strong id="rekapIzin">0</strong>
+                        </div>
+
+                        <div class="stat-card">
+                            <span>Sakit</span>
+                            <strong id="rekapSakit">0</strong>
+                        </div>
+
+                        <div class="stat-card">
+                            <span>Alpa</span>
+                            <strong id="rekapAlpa">0</strong>
+                        </div>
+
+                        <div class="stat-card">
+                            <span>Persentase Hadir</span>
+                            <strong id="rekapPersentase">0%</strong>
+                        </div>
+                    </div>
+
+                    <div id="rekapMessage" class="msg"></div>
+                </section>
+
+                <section class="content-card">
+                    <div class="card-head">
+                        <h2>Rekap Berdasarkan Sesi</h2>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nama Sesi</th>
+                                    <th>Tanggal</th>
+                                    <th>Total Catatan</th>
+                                    <th>Hadir</th>
+                                    <th>Izin</th>
+                                    <th>Sakit</th>
+                                    <th>Alpa</th>
+                                    <th>Persentase Hadir</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="rekapTable">
+                                <tr>
+                                    <td colspan="8">Memuat rekap...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
             </div>
-        </section>
-        
-        
-<section class="content-card">
-    <h2>Manajemen Kegiatan</h2>
-    <p>Kelola kegiatan organisasi melalui halaman ini.</p>
 
-    <div id="kegiatanMessage"></div>
-
-    <form id="kegiatanForm">
-        <input type="hidden" id="kegiatanId">
-
-        <div class="form-group">
-            <label for="namaKegiatan">Nama Kegiatan</label>
-            <input type="text" id="namaKegiatan" required>
-        </div>
-
-        <div class="form-group">
-            <label for="deskripsiKegiatan">Deskripsi</label>
-            <textarea id="deskripsiKegiatan"></textarea>
-        </div>
-
-        <div class="form-group">
-            <label for="tanggalMulai">Tanggal Mulai</label>
-            <input type="date" id="tanggalMulai" required>
-        </div>
-
-        <div class="form-group">
-            <label for="tanggalSelesai">Tanggal Selesai</label>
-            <input type="date" id="tanggalSelesai" required>
-        </div>
-
-        <div class="form-group">
-            <label for="waktuMulai">Waktu Mulai</label>
-            <input type="time" id="waktuMulai">
-        </div>
-
-        <div class="form-group">
-            <label for="waktuSelesai">Waktu Selesai</label>
-            <input type="time" id="waktuSelesai">
-        </div>
-
-        <div class="form-group">
-            <label for="lokasiKegiatan">Lokasi</label>
-            <input type="text" id="lokasiKegiatan">
-        </div>
-
-        <div class="form-group">
-            <label for="statusKegiatan">Status</label>
-            <select id="statusKegiatan" required>
-                <option value="direncanakan">Direncanakan</option>
-                <option value="berlangsung">Berlangsung</option>
-                <option value="selesai">Selesai</option>
-                <option value="dibatalkan">Dibatalkan</option>
-            </select>
-        </div>
-
-        <div class="form-actions">
-            <button type="submit" id="kegiatanSaveButton">
-                Simpan Kegiatan
-            </button>
-
-            <button type="button" class="cancel-button" id="kegiatanCancelButton">
-                Batal
-            </button>
-        </div>
-    </form>
-</section>
-
-<section class="content-card">
-    <h2>Daftar Kegiatan</h2>
-
-    <div class="table-container">
-        <table>
-            <thead>
-                <tr>
-                    <th>Nama Kegiatan</th>
-                    <th>Tanggal</th>
-                    <th>Waktu</th>
-                    <th>Lokasi</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-
-            <tbody id="kegiatanTable">
-                <tr>
-                    <td colspan="6">Memuat kegiatan...</td>
-                </tr>
-            </tbody>
-        </table>
+        </main>
     </div>
-</section>
-
-    
-<!-- MANAJEMEN SESI PRESENSI -->
-<section class="content-card">
-    <h2>Manajemen Sesi Presensi</h2>
-    <p>Buat dan kelola sesi presensi organisasi.</p>
-
-    <div id="sesiMessage"></div>
-
-    <form id="sesiForm">
-        <input type="hidden" id="sesiId">
-
-        <div class="form-group">
-            <label for="jenisSesi">Jenis Sesi</label>
-            <select id="jenisSesi" required>
-                <option value="rutin">Presensi Rutin</option>
-                <option value="kegiatan">Presensi Kegiatan</option>
-            </select>
-        </div>
-
-        <div class="form-group" id="kegiatanGroup" hidden>
-            <label for="pilihKegiatan">Pilih Kegiatan</label>
-            <select id="pilihKegiatan">
-                <option value="">Pilih kegiatan</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label for="namaSesi">Nama Sesi</label>
-            <input type="text" id="namaSesi" required
-                placeholder="Contoh: Presensi Rutin Mingguan">
-        </div>
-
-        <div class="form-group">
-            <label for="tanggalSesi">Tanggal</label>
-            <input type="date" id="tanggalSesi" required>
-        </div>
-
-        <div class="form-group">
-            <label for="waktuMulaiSesi">Waktu Mulai</label>
-            <input type="time" id="waktuMulaiSesi">
-        </div>
-
-        <div class="form-group">
-            <label for="waktuSelesaiSesi">Waktu Selesai</label>
-            <input type="time" id="waktuSelesaiSesi">
-        </div>
-
-        <div class="form-actions">
-            <button type="submit" id="sesiSaveButton">
-            Buat Sesi
-            </button>
-
-            <button type="button" class="cancel-button" id="sesiCancelButton">
-            Batal
-            </button>
-        </div>
-    </form>
-</section>
-
-<section class="content-card">
-    <h2>Daftar Sesi Presensi</h2>
-
-    <div class="table-container">
-        <table>
-            <thead>
-                <tr>
-                    <th>Nama Sesi</th>
-                    <th>Jenis</th>
-                    <th>Kegiatan</th>
-                    <th>Tanggal</th>
-                    <th>Waktu</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-
-            <tbody id="sesiTable">
-                <tr>
-                    <td colspan="7">Memuat sesi presensi...</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-
-    
-<!-- PENCATATAN PRESENSI ANGGOTA -->
-<section class="content-card">
-    <h2>Pencatatan Presensi Anggota</h2>
-    <p>Pilih sesi untuk melihat dan mencatat kehadiran anggota.</p>
-
-    <div id="presensiMessage"></div>
-
-    <div class="form-group">
-        <label for="pilihSesiPresensi">Pilih Sesi Presensi</label>
-        <select id="pilihSesiPresensi">
-            <option value="">Pilih sesi presensi</option>
-        </select>
-    </div>
-
-    <p id="statusSesiTerpilih"></p>
-
-    <div class="table-container">
-        <table>
-            <thead>
-                <tr>
-                    <th>Nama Anggota</th>
-                    <th>Status Kehadiran</th>
-                    <th>Keterangan</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody id="presensiTable">
-                <tr>
-                    <td colspan="4">Pilih sesi presensi terlebih dahulu.</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-
-    
-<!-- REKAP PRESENSI -->
-<section class="content-card">
-    <h2>Rekap Presensi</h2>
-    <p>Ringkasan seluruh catatan kehadiran anggota.</p>
-
-    <div id="rekapMessage"></div>
-
-    <div class="stats-container">
-        <div class="stat-card">
-            <h3>Total Catatan</h3>
-            <p id="rekapTotal">0</p>
-        </div>
-
-        <div class="stat-card">
-            <h3>Hadir</h3>
-            <p id="rekapHadir">0</p>
-        </div>
-
-        <div class="stat-card">
-            <h3>Izin</h3>
-            <p id="rekapIzin">0</p>
-        </div>
-
-        <div class="stat-card">
-            <h3>Sakit</h3>
-            <p id="rekapSakit">0</p>
-        </div>
-
-        <div class="stat-card">
-            <h3>Alpa</h3>
-            <p id="rekapAlpa">0</p>
-        </div>
-
-        <div class="stat-card">
-            <h3>Persentase Hadir</h3>
-            <p id="rekapPersentase">0%</p>
-        </div>
-    </div>
-</section>
-
-<section class="content-card">
-    <h2>Rekap Berdasarkan Sesi</h2>
-
-    <div class="table-container">
-        <table>
-            <thead>
-                <tr>
-                    <th>Nama Sesi</th>
-                    <th>Tanggal</th>
-                    <th>Total Catatan</th>
-                    <th>Hadir</th>
-                    <th>Izin</th>
-                    <th>Sakit</th>
-                    <th>Alpa</th>
-                    <th>Persentase Hadir</th>
-                </tr>
-            </thead>
-
-            <tbody id="rekapTable">
-                <tr>
-                    <td colspan="8">Memuat rekap...</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-
-    </main>
 
     <script src="js/config.js"></script>
     <script src="js/admin.js"></script>

@@ -1,6 +1,24 @@
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 const loginButton = document.getElementById("loginButton");
+const togglePassword = document.getElementById("togglePassword");
+const passwordField = document.getElementById("password");
+
+// Tombol tampil/sembunyikan password
+if (togglePassword && passwordField) {
+    togglePassword.addEventListener("click", function () {
+        const sedangTersembunyi = passwordField.type === "password";
+
+        passwordField.type = sedangTersembunyi ? "text" : "password";
+
+        togglePassword.classList.toggle("is-visible", sedangTersembunyi);
+        togglePassword.setAttribute("aria-pressed", String(sedangTersembunyi));
+        togglePassword.setAttribute(
+            "aria-label",
+            sedangTersembunyi ? "Sembunyikan password" : "Tampilkan password"
+        );
+    });
+}
 
 // Memeriksa apakah pengguna sudah memiliki session
 async function checkSession() {
