@@ -82,9 +82,9 @@ async function loadKegiatan() {
                     </button>
 
                     <button type="button"
-                        class="edit-button"
-                        onclick="archiveKegiatan(${Number(item.id)})">
-                        Arsipkan
+                        class="delete-button"
+                        onclick="deleteKegiatan(${Number(item.id)})">
+                        Hapus
                     </button>
                 </td>
             </tr>
@@ -96,95 +96,6 @@ async function loadKegiatan() {
         kegiatanTable.innerHTML = `
             <tr><td colspan="6">Tidak dapat terhubung ke server.</td></tr>
         `;
-    }
-}
-
-
-// Memuat daftar kegiatan yang diarsipkan
-async function loadArsipKegiatan() {
-    const table = document.getElementById("kegiatanArsipTable");
-    table.innerHTML = '<tr><td colspan="6">Memuat arsip...</td></tr>';
-
-    try {
-        const result = await apiRequest("/api/kegiatan/arsip");
-
-        if (!result.ok) {
-            table.innerHTML = '<tr><td colspan="6">Gagal memuat arsip.</td></tr>';
-            showKegiatanMessage(result.data.message || "Gagal memuat arsip.");
-            return;
-        }
-
-        const items = result.data.data || [];
-        if (!items.length) {
-            table.innerHTML = '<tr><td colspan="6">Belum ada kegiatan yang diarsipkan.</td></tr>';
-            return;
-        }
-
-        table.innerHTML = items.map(item => `
-            <tr>
-                <td>${escapeKegiatanHTML(item.nama_kegiatan)}</td>
-                <td>${formatTanggal(item.tanggal_mulai)} - ${formatTanggal(item.tanggal_selesai)}</td>
-                <td>${escapeKegiatanHTML(item.waktu_mulai || "-")} - ${escapeKegiatanHTML(item.waktu_selesai || "-")}</td>
-                <td>${escapeKegiatanHTML(item.lokasi || "-")}</td>
-                <td>${escapeKegiatanHTML(item.status)}</td>
-                <td>
-                    <button type="button" class="edit-button"
-                        onclick="restoreKegiatan(${Number(item.id)})">
-                        Pulihkan
-                    </button>
-                </td>
-            </tr>
-        `).join("");
-    } catch (error) {
-        console.error("Gagal memuat arsip:", error);
-        table.innerHTML = '<tr><td colspan="6">Tidak dapat terhubung ke server.</td></tr>';
-    }
-}
-
-
-// Mengarsipkan kegiatan
-async function archiveKegiatan(id) {
-    if (!confirm("Arsipkan kegiatan ini? Sesi dan riwayat presensinya tetap disimpan.")) return;
-
-    try {
-        const result = await apiRequest(`/api/kegiatan/${id}/arsip`, {
-            method: "POST"
-        });
-
-        if (!result.ok) {
-            showKegiatanMessage(result.data.message || "Gagal mengarsipkan kegiatan.");
-            return;
-        }
-
-        showKegiatanMessage("Kegiatan berhasil diarsipkan.", true);
-        await loadKegiatan();
-    } catch (error) {
-        console.error("Gagal mengarsipkan kegiatan:", error);
-        showKegiatanMessage("Tidak dapat terhubung ke server.");
-    }
-}
-
-
-// Memulihkan kegiatan
-async function restoreKegiatan(id) {
-    if (!confirm("Pulihkan kegiatan ini ke daftar kegiatan aktif?")) return;
-
-    try {
-        const result = await apiRequest(`/api/kegiatan/${id}/pulihkan`, {
-            method: "POST"
-        });
-
-        if (!result.ok) {
-            showKegiatanMessage(result.data.message || "Gagal memulihkan kegiatan.");
-            return;
-        }
-
-        showKegiatanMessage("Kegiatan berhasil dipulihkan.", true);
-        await loadArsipKegiatan();
-        await loadKegiatan();
-    } catch (error) {
-        console.error("Gagal memulihkan kegiatan:", error);
-        showKegiatanMessage("Tidak dapat terhubung ke server.");
     }
 }
 
@@ -318,18 +229,6 @@ async function deleteKegiatan(id) {
 
 // Tombol batal
 kegiatanCancelButton.addEventListener("click", resetKegiatanForm);
-
-
-// Tombol untuk membuka dan menutup daftar arsip
-document.getElementById("toggleArsipButton").addEventListener("click", async function() {
-    const section = document.getElementById("kegiatanArsipSection");
-    section.hidden = !section.hidden;
-    this.textContent = section.hidden ? "Lihat Arsip" : "Tutup Arsip";
-
-    if (!section.hidden) {
-        await loadArsipKegiatan();
-    }
-});
 
 
 // Muat daftar kegiatan saat dashboard dibuka
