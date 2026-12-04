@@ -318,31 +318,33 @@ anggotaForm.addEventListener("submit", async function(event) {
 });
 
 async function deleteAnggota(id) {
-    const target = anggotaData.find(item => item.id === id);
+    const target = anggotaData.find(item => Number(item.id) === Number(id));
     const nama = target?.nama_lengkap ? ` "${target.nama_lengkap}"` : "";
 
-    if (!confirm(`Yakin ingin menghapus anggota${nama} beserta akun loginnya?`)) {
+    if (!confirm(`Nonaktifkan anggota${nama}? Akun login akan ikut dinonaktifkan dan riwayat presensi tetap tersimpan.`)) {
         return;
     }
 
     try {
         const result = await apiRequest(`/api/anggota/${id}`, {
-            method: "DELETE"
+            method: "PUT",
+            body: JSON.stringify({ status: "nonaktif" })
         });
 
         if (!result.ok) {
             showMessage(
-                result.data.message || "Gagal menghapus anggota.",
+                result.data.message || "Gagal menonaktifkan anggota.",
                 true
             );
             return;
         }
 
-        showMessage("Anggota dan akun login terkait berhasil dihapus.");
+        showMessage("Anggota dan akun login berhasil dinonaktifkan.");
         resetForm();
         await loadAnggota();
 
     } catch (error) {
+        console.error("Gagal menonaktifkan anggota:", error);
         showMessage("Gagal menghubungi server.", true);
     }
 }
