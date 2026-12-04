@@ -59,7 +59,11 @@ async function loadAnggotaPresensi() {
         return false;
     }
 
-    daftarAnggotaPresensi = result.data.data || [];
+    const semuaAnggota = result.data.data || [];
+    daftarAnggotaPresensi = semuaAnggota.filter(
+        anggota => String(anggota.status).toLowerCase() === "aktif"
+    );
+
     return true;
 }
 
