@@ -189,7 +189,7 @@ function renderAnggota() {
 
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
-        deleteButton.textContent = "Hapus";
+        deleteButton.textContent = "Nonaktifkan";
         deleteButton.className = "delete-button";
         deleteButton.addEventListener("click", () => {
             deleteAnggota(anggota.id);
